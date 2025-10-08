@@ -1,11 +1,13 @@
-import React, { useEffect, useState } from 'react';
-import SlideShow from './components/SlideShow';
-import { parseMarkdownToSlides } from './utils/slideParser';
-import { initializeComponents } from './registry';
-import { PresentationConfig } from './types/presentation';
+import React, { useEffect, useState } from "react";
+import SlideShow from "./components/SlideShow";
+import { parseMarkdownToSlides } from "./utils/slideParser";
+import { initializeComponents } from "./registry";
+import { PresentationConfig } from "./types/presentation";
 
 function App() {
-  const [presentation, setPresentation] = useState<PresentationConfig | null>(null);
+  const [presentation, setPresentation] = useState<PresentationConfig | null>(
+    null
+  );
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -17,7 +19,7 @@ function App() {
       try {
         // In development, we'll use the imported markdown
         // In production, you might want to fetch from public folder
-        const response = await fetch('/slides/example.md');
+        const response = await fetch("/slides/colors.md");
         let markdownContent: string;
 
         if (response.ok) {
@@ -63,8 +65,8 @@ Press **F** for fullscreen mode.
         const parsedPresentation = parseMarkdownToSlides(markdownContent);
         setPresentation(parsedPresentation);
       } catch (err) {
-        console.error('Error loading slides:', err);
-        setError('Failed to load presentation slides');
+        console.error("Error loading slides:", err);
+        setError("Failed to load presentation slides");
       }
     };
 
@@ -73,15 +75,17 @@ Press **F** for fullscreen mode.
 
   if (error) {
     return (
-      <div style={{
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        height: '100vh',
-        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-        color: 'white',
-        fontSize: '1.5rem'
-      }}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          height: "100vh",
+          background: "linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%)",
+          color: "white",
+          fontSize: "1.5rem",
+        }}
+      >
         Error: {error}
       </div>
     );
@@ -89,15 +93,17 @@ Press **F** for fullscreen mode.
 
   if (!presentation) {
     return (
-      <div style={{
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        height: '100vh',
-        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-        color: 'white',
-        fontSize: '1.5rem'
-      }}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          height: "100vh",
+          background: "linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%)",
+          color: "white",
+          fontSize: "1.5rem",
+        }}
+      >
         Loading presentation...
       </div>
     );

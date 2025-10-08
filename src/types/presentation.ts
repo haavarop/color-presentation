@@ -2,6 +2,7 @@ export interface Slide {
   id: string;
   content: string;
   title?: string;
+  layout?: 'default' | 'two-column';
   metadata?: Record<string, any>;
 }
 
