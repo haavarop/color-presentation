@@ -1,46 +1,141 @@
-# Getting Started with Create React App
+# Markdown Presentation System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React-based presentation system that converts Markdown files into interactive slideshow presentations. Write your slides in Markdown and embed live React components for interactive demos and visualizations.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **Markdown-Based Slides** - Write presentations using standard Markdown syntax
+- **Interactive Components** - Embed React components directly in your slides
+- **Keyboard Navigation** - Full keyboard controls for seamless presentation flow
+- **Syntax Highlighting** - Beautiful code blocks with syntax highlighting
+- **Responsive Design** - Adapts to any screen size
 
-### `npm start`
+## Getting Started
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+### Installation
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+```bash
+npm install
+```
 
-### `npm test`
+### Running the Presentation
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+npm start
+```
 
-### `npm run build`
+Open [http://localhost:3000](http://localhost:3000) to view the presentation.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Building for Production
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+npm run build
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Creating Slides
 
-### `npm run eject`
+Slides are written in Markdown and stored in `src/slides/` or `public/slides/`. Separate slides with `---`:
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+```markdown
+# Welcome to My Presentation
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+This is the first slide.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+---
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## Second Slide
 
-## Learn More
+- Bullet points
+- More content
+- Interactive components
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+<Component:Counter step="1" initialValue="0" />
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+---
+
+## Code Examples
+
+```javascript
+function hello() {
+  console.log("Hello, World!");
+}
+```
+```
+
+### Front Matter
+
+Add metadata to your slides using front matter:
+
+```markdown
+---
+title: My Presentation
+author: Your Name
+theme: default
+---
+
+# First Slide
+```
+
+## Interactive Components
+
+Embed React components using the special syntax:
+
+```markdown
+<Component:ComponentName prop="value" />
+```
+
+### Built-in Components
+
+- **Counter** - Interactive counter with customizable step and initial value
+  ```markdown
+  <Component:Counter step="5" initialValue="0" />
+  ```
+
+- **Chart** - Simple bar chart for data visualization
+  ```markdown
+  <Component:Chart data="10,20,30,40" />
+  ```
+
+### Adding Custom Components
+
+1. Create your component in `src/components/interactive/`
+2. Register it in `src/registry/index.ts`:
+   ```javascript
+   registerComponent('MyComponent', MyComponent);
+   ```
+3. Use it in your slides:
+   ```markdown
+   <Component:MyComponent prop="value" />
+   ```
+
+## Keyboard Controls
+
+- **Arrow Keys / Space** - Navigate between slides
+- **F / F11** - Toggle fullscreen
+- **M** - Toggle minimal mode (hide header/navigation)
+- **1-9** - Jump to specific slides
+- **Home / End** - Jump to first/last slide
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── SlideShow.tsx        # Main presentation container
+│   ├── Slide.tsx            # Individual slide renderer
+│   ├── Navigation.tsx       # Presentation controls
+│   └── interactive/         # Interactive components
+├── slides/                  # Markdown slide files
+├── utils/
+│   └── slideParser.ts       # Markdown processing
+└── registry/
+    └── componentRegistry.ts # Component registration system
+```
+
+## Technologies
+
+- React 18
+- TypeScript
+- react-markdown with remark-gfm
+- styled-components
+- react-syntax-highlighter

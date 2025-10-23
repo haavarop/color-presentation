@@ -8,6 +8,7 @@ import HSLShowcase from '../components/interactive/HSLShowcase';
 import OklchShowcase from '../components/interactive/OklchShowcase';
 import HSLWheel from '../components/interactive/HSLWheel';
 import OklchUniformity from '../components/interactive/OklchUniformity';
+import ColorScaleComparison from '../components/interactive/ColorScaleComparison';
 
 // Register all interactive components
 export const initializeComponents = () => {
@@ -20,6 +21,7 @@ export const initializeComponents = () => {
   registerComponent('OklchShowcase', OklchShowcase);
   registerComponent('HSLWheel', HSLWheel);
   registerComponent('OklchUniformity', OklchUniformity);
+  registerComponent('ColorScaleComparison', ColorScaleComparison);
 };
 
 export { registerComponent, getComponent, listComponents } from './componentRegistry';

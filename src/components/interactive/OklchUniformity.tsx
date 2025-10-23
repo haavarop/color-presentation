@@ -145,7 +145,7 @@ const OklchUniformity: React.FC<OklchUniformityProps> = ({
             {hues.map((hue) => {
               const l = lightness / 100;
               const c = 0.25; // Higher chroma for more vibrant colors
-              const color = `oklch(${l} ${c} ${hue.angle})`;
+              const color = `oklch(${l} ${c} ${hue.angle + 30})`;
               return (
                 <ColorBox
                   key={`oklch-${hue.angle}`}

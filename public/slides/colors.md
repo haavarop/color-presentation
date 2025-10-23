@@ -10,6 +10,8 @@
 > - **HSL colors are now converted to OKLCH.**
 > - ...
 
+In general, there has been a lot of additions to CSS in the last couple of years.
+
 ===
 
 ## layout: two-column
@@ -49,6 +51,7 @@ In general, we are better at perceiving color when it is "light". But cones (and
 
 <!-- column -->
 
+![Trump staring into the sun](https://i.insider.com/599b2f54f1a85077738b5855?width=1200&format=jpeg)
 ![Photoreceptor in the human eye](/images/photoreceptors.png)
 
 ===
@@ -63,7 +66,7 @@ Common displays consists of a large array of pixels. Each pixel contains three s
 - **LCD displays** - Backlight through RGB color filters. The "liquid crystal" re-aligns itself to block light.
 - **OLED displays** - Self-emissive RGB sub-pixels. Organic compound that are exited to produce colors .
 
-Monochrome display rely on the same technologies, but with fewer sub-pixels.
+Monochrome displays rely on the same technologies, but with fewer sub-pixels.
 
 All three technologies produce color by mixing **Red, Green, and Blue** light, which align with how are eyes perceive light.
 
@@ -126,6 +129,7 @@ Each step was constrained by hardware limitations, now we can focus on **human p
 ![drop of in colors](https://webkit.org/wp-content/uploads/sRGB-outline.png)
 
 - sRGB produces 255³ ≈ 16.8 million colors which are, but we still only cover about 35% of colors humans can see
+- We a missing some great and vibrant colors.
 
 ===
 
@@ -140,8 +144,9 @@ Each step was constrained by hardware limitations, now we can focus on **human p
   - Hue: The color from (0°-360°) color wheel
   - Saturation: 0-100 (gray - max color)
   - Lightness: 0-100 (black - white)
+  - You no longer have to tweak the green channel to make red appear brighter
 
-- ### Easy theming (shift hue, maintain saturation/lightness)
+- Easier theming (shift hue, maintain saturation/lightness)\*
 - Make it easy to create themes
   -- Find contrast and accent colors on the color wheel
 - Makes it easier to think of colors in terms of a system
@@ -154,10 +159,9 @@ Each step was constrained by hardware limitations, now we can focus on **human p
 
 ## The problem with HSL
 
-**The problem:** HSL lightness is mathematical, not perceptual.
+HSL lightness resembles the amount of black or white added to a pure color
 
-- 🟨 Yellow `hsl(60, 100%, 50%)` - Appears bright
-- 🟦 Blue `hsl(240, 100%, 50%)` - Appears much darker
+<Component:ColorSpectrum steps="360" height="100" />
 
 _Cones and colors are not created equally, we perceive some colors better than others. Some colors appear more saturated than others_
 
@@ -171,35 +175,35 @@ _Cones and colors are not created equally, we perceive some colors better than o
 
 <Component:HSLShowcase initialHue="180" />
 
+This makes iterations and tweaks in designsystems less predictable. Certain colors with the same saturation and lightness might suddenly not be accessible or fit with other colors any more.
+
 ===
 
 ## (ok)LCH to the rescue
 
-- **L** - Perceived lightness (0-1). Appears consistent to our eyes
-- **C** - Chroma, from gray to max saturation
-- **H** - Hue stil the color itself (0°-360°)
+Created by Oklab and Björn Ottosson in 2020. LCH/LAB was described back in the 70's
+
+> LCH lightness describes the relative brightness of a color compared to a similarly illuminated white.
+
+- **L** – Perceived lightness (0-1). Appears consistent to our eyes
+- **C** – Chroma, from gray to max saturation In theory the scale can be infinite for different
+- **H** – Hue stil the color itself (0°-360°)
 
 Colors no longer have the same scales. Chroma is different for various hues
 
 [Demo made by smart people](https://oklch.com/#0.9333,0.1209,62.34,100)
 
-As a bonus! It also natively support P3 color space, compared to sRGB (30% more colors!)
+- Bonus Color space agnostic
+  - Natively supports the `P3` color space, which is slowly replacing `sRGB`
+  - Has built in mechanisms for falling back to safe colors space
 
 ===
 
 ## Perceptual Uniformity in Action
 
-**The OKLCH difference:**
-
-Same L value across different hues = **actually the same perceived brightness**
-
-Compare:
-
 <Component:OklchUniformity />
 
-**Why it matters:**
-
-- Change hue while maintaining
+- Change hue while maintaining perceived lightness
 - Predictable accessibility
 - Consistent design systems
 
@@ -209,11 +213,22 @@ Compare:
 
 ===
 
-# But there are still some problems
+## layout: two-column
+
+# Some challenges though
 
 - okLCH tries has a fallback if colors are unsupported.
-- not as "elegant" as HSL.
-- not supported in Figma
+- Not as "elegant" as HSL and RGB.
+- Not supported in Figma
+- _Feels_ less predictable than RGB and HSL
+- Sometimes hard to directly compare colors in different colors spaces
+  - LCH is not rooted in sRGB
+- LCH also has a funky bug where purple colors shifts into blue for some hues of blue.
+  - okLCH fixes this!
+
+<!-- column -->
+
+<Component:ColorScaleComparison />
 
 ===
 
@@ -227,3 +242,4 @@ Compare:
   - Guru on everything Frontend and CSS
 - Björn Ottosson 🇸🇪 https://bottosson.github.io/posts/oklab/
   - If you want to be confused again about color
+- D3 for everything color and data viz 🧙‍♀️ https://d3js.org/

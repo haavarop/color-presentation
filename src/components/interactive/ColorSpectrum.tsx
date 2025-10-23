@@ -3,10 +3,8 @@ import styled from "styled-components";
 import * as d3 from "d3-color";
 import { scaleSequential } from "d3-scale";
 
-
 const SpectrumBar = styled.div`
   width: 100%;
-  max-width: 800px;
   height: 80px;
   border-radius: 0.5rem;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
