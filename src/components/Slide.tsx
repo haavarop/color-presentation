@@ -16,11 +16,7 @@ interface SlideProps {
   onPreviousSlide: () => void;
 }
 
-const Slide: React.FC<SlideProps> = ({
-  slide,
-  onNextSlide,
-  onPreviousSlide,
-}) => {
+const Slide: React.FC<SlideProps> = ({ slide }) => {
   // Custom renderer for interactive components
   const components = {
     // Handle code blocks with syntax highlighting
@@ -49,7 +45,7 @@ const Slide: React.FC<SlideProps> = ({
       const componentMatch = content.match(/<Component:(\w+)([^>]*)\s*\/>/);
 
       if (componentMatch) {
-        const [fullMatch, componentName, propsString] = componentMatch;
+        const [_, componentName, propsString] = componentMatch;
         const ComponentToRender = getComponent(componentName);
 
         if (ComponentToRender) {

@@ -1,14 +1,22 @@
-import React from 'react';
-import { InteractiveComponent, ComponentProps } from '../types/presentation';
+import React from "react";
+import { ComponentProps } from "../types/presentation";
 
 // Registry to store interactive components
-const componentRegistry = new Map<string, React.ComponentType<ComponentProps>>();
+const componentRegistry = new Map<
+  string,
+  React.ComponentType<ComponentProps>
+>();
 
-export const registerComponent = (name: string, component: React.ComponentType<ComponentProps>) => {
+export const registerComponent = (
+  name: string,
+  component: React.ComponentType<ComponentProps>
+) => {
   componentRegistry.set(name, component);
 };
 
-export const getComponent = (name: string): React.ComponentType<ComponentProps> | undefined => {
+export const getComponent = (
+  name: string
+): React.ComponentType<ComponentProps> | undefined => {
   return componentRegistry.get(name);
 };
 

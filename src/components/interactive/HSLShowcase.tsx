@@ -54,15 +54,6 @@ const Value = styled.span`
   margin-left: 1rem;
 `;
 
-const ColorPreview = styled.div`
-  width: 100%;
-  height: 100px;
-  border-radius: 0.5rem;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-  border: 2px solid rgba(255, 255, 255, 0.2);
-  margin-bottom: 2rem;
-`;
-
 const LightnessGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));

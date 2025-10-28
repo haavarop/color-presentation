@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import SlideShow from "./components/SlideShow";
 import { parseMarkdownToSlides } from "./utils/slideParser";
 import { initializeComponents } from "./registry";
